@@ -1,9 +1,11 @@
+<p>
 <a href="https://hamad.no/en/">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/hero-narrow.svg">
     <img src="assets/hero.svg" width="100%" alt="Hammad Mir. IT consultant working with Microsoft 365, security, PowerShell and local AI.">
   </picture>
 </a>
+</p>
 
 I run, secure and automate Microsoft 365 and Windows environments as an IT consultant at **Sagene Data AS** in Oslo. In my own time I build local AI systems that can act on a computer without being given free rein.
 
@@ -15,10 +17,12 @@ I run, secure and automate Microsoft 365 and Windows environments as an IT consu
 
 A local AI agent for Windows. The language model works out what you mean, and Rust decides what is allowed to happen.
 
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="assets/raven-narrow.svg">
   <img src="assets/raven.svg" width="100%" alt="Six stages: understand, ground, authorize, execute, verify and audit. An allowed request passes all six. A denied request stops at authorize, nothing runs, and the refusal is logged.">
 </picture>
+</p>
 
 The model can only suggest one bounded action. Rust checks it against the real state of the system, applies the policy, runs it, and looks at the result before Raven says it worked. If anything is unknown or unclear, the action stops.
 
@@ -28,11 +32,13 @@ In active development, with private source code. [Read how it is built](https://
 
 ### IT Support System Scanner
 
-Checks a Windows PC, puts the problems first, and makes a report that can be shared without computer names, user names and addresses.
+Checks a Windows PC, puts the problems first, and makes a report that hides computer names, user names and addresses before you share it.
 
+<p>
 <a href="https://github.com/soldercore/IT-Support-System-Scanner">
   <img src="https://raw.githubusercontent.com/soldercore/IT-Support-System-Scanner/main/docs/scan.gif" width="100%" alt="The scanner ticks off each part of the PC, then shows a health score and a list of problems with suggested next steps.">
 </a>
+</p>
 
 It reads the system and changes nothing. [See the code and try it](https://github.com/soldercore/IT-Support-System-Scanner)
 

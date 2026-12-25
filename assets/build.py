@@ -37,7 +37,7 @@ FOCUS = [
 STAGES = [
     ("Understand", "reads intent"),
     ("Ground", "checks target"),
-    ("Authorize", "allows or denies"),
+    ("Authorize", "says yes or no"),
     ("Execute", "runs one action"),
     ("Verify", "checks result"),
     ("Audit", "writes the log"),
