@@ -22,9 +22,9 @@ OUT = Path(__file__).parent
 
 THEMES = {
     "dark": dict(panel="#161d1a", card="#202825", line="#3d4742", fg="#ece9de", muted="#a7aaa0",
-                 accent="#9cc7ab", deny="#ee9a8c", rain=["#33453f", "#2c4a52", "#1f8f74"]),
+                 accent="#9cc7ab", deny="#ee9a8c", rain1="#33453f", rain2="#2c4a52", rain3="#1f8f74"),
     "light": dict(panel="#f5f4ef", card="#e9e9df", line="#c4c4b9", fg="#1f2925", muted="#59635d",
-                  accent="#2f5a47", deny="#a32e2e", rain=["#d3d5c8", "#c9d3d1", "#9dbcab"]),
+                  accent="#2f5a47", deny="#a32e2e", rain1="#d3d5c8", rain2="#c9d3d1", rain3="#9dbcab"),
 }
 
 FOCUS = [
@@ -67,8 +67,9 @@ MONO = Face("JetBrainsMono-Regular.woff2", "m")
 
 
 class Drawing:
-    def __init__(self, width, height, theme, title):
-        self.w, self.h, self.c, self.title = width, height, THEMES[theme], title
+    def __init__(self, width, height, title):
+        self.w, self.h, self.title = width, height, title
+        self.c = {name: f"var(--{name})" for name in THEMES["dark"]}
         self.defs, self.css, self.body = {}, [], []
 
     def add(self, markup):
@@ -91,7 +92,10 @@ class Drawing:
         return f'<g fill="{fill}"{attrs}>{"".join(out)}</g>'
 
     def save(self, name):
-        css = "".join(self.css)
+        def colors(theme):
+            return "svg{" + "".join(f"--{k}:{v};" for k, v in THEMES[theme].items()) + "}"
+
+        css = colors("dark") + "@media(prefers-color-scheme:light){" + colors("light") + "}" + "".join(self.css)
         (OUT / name).write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.title}">'
             f"<title>{self.title}</title><style>{css}"
@@ -104,10 +108,11 @@ def frames(name, stops, total):
     return f"@keyframes {name}{{" + "".join(f"{t / total * 100:.2f}%{{{css}}}" for t, css in stops) + "}"
 
 
-def hero(theme, narrow):
+def hero(narrow):
     w, h = (390, 330) if narrow else (840, 320)
-    d = Drawing(w, h, theme, "Hammad Mir, IT consultant. Infrastructure, security, automation and applied AI.")
+    d = Drawing(w, h, "Hammad Mir, IT consultant. Infrastructure, security, automation and applied AI.")
     c = d.c
+    rain = [c["rain1"], c["rain2"], c["rain3"]]
     rng = random.Random(7)
     left = 28 if narrow else 48
     d.defs["fade"] = (
@@ -123,7 +128,7 @@ def hero(theme, narrow):
     d.css.append("@keyframes a{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}"
                  "@keyframes b{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}"
                  ".a{animation:a 6s infinite}.b{opacity:0;animation:b 6s infinite}")
-    layers = {color: [] for color in c["rain"]}
+    layers = {color: [] for color in rain}
     for row in range(h // 20 + 1):
         for col in range(w // 14 + 1):
             x, y = 8 + col * 14, 16 + row * 20
@@ -131,7 +136,7 @@ def hero(theme, narrow):
                 continue
             if not narrow and x < 300:
                 continue
-            color = rng.choices(c["rain"], [5, 4, 1])[0]
+            color = rng.choices(rain, [5, 4, 1])[0]
             if rng.random() < .22:
                 delay = f' style="animation-delay:-{rng.random() * 6:.1f}s"'
                 layers[color].append(d.glyph(MONO, rng.choice(chars), 14, x, y, f' class="a"{delay}'))
@@ -183,12 +188,12 @@ def hero(theme, narrow):
                  + f".m{{transform:translateX({(len(FOCUS[0]) + .4) * step:.1f}px);animation:m {total:.1f}s {start}s infinite both}}"
                  ".k{animation:k 1.1s infinite}")
     d.add(f'<g class="u" style="animation-delay:1.9s"><g class="m"><rect class="k" x="{x0:.1f}" y="{base - 13}" width="8" height="17" fill="{c["accent"]}"/></g></g>')
-    d.save(f"hero-{theme}{'-narrow' if narrow else ''}.svg")
+    d.save(f"hero{'-narrow' if narrow else ''}.svg")
 
 
-def raven(theme, narrow):
+def raven(narrow):
     w, h = (390, 584) if narrow else (840, 292)
-    d = Drawing(w, h, theme, "How Raven Core handles a request: understand, ground, authorize, execute, verify, audit. "
+    d = Drawing(w, h, "How Raven Core handles a request: understand, ground, authorize, execute, verify, audit. "
                 "A denied request stops at authorize, nothing runs, and the refusal is logged.")
     c = d.c
     total = 15.0
@@ -282,10 +287,9 @@ def raven(theme, narrow):
     two = "Denied: nothing runs, refusal logged" if narrow else "Request 2 is denied. Nothing runs, and the refusal is logged."
     d.add(d.text(MONO, one, size, fx, fy, c["fg"], ' class="ra"'))
     d.add(d.text(MONO, two, size, fx, fy, c["deny"], ' class="rb" opacity="0"'))
-    d.save(f"raven-{theme}{'-narrow' if narrow else ''}.svg")
+    d.save(f"raven{'-narrow' if narrow else ''}.svg")
 
 
-for theme in THEMES:
-    for narrow in (False, True):
-        hero(theme, narrow)
-        raven(theme, narrow)
+for narrow in (False, True):
+    hero(narrow)
+    raven(narrow)

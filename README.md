@@ -1,9 +1,7 @@
 <a href="https://hamad.no/en/">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-narrow.svg">
-    <source media="(max-width: 600px)" srcset="assets/hero-light-narrow.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="Hammad Mir. IT consultant working with Microsoft 365, security, PowerShell and local AI.">
+    <source media="(max-width: 600px)" srcset="assets/hero-narrow.svg">
+    <img src="assets/hero.svg" width="100%" alt="Hammad Mir. IT consultant working with Microsoft 365, security, PowerShell and local AI.">
   </picture>
 </a>
 
@@ -18,10 +16,8 @@ I run, secure and automate Microsoft 365 and Windows environments as an IT consu
 A local AI agent for Windows. The language model works out what you mean, and Rust decides what is allowed to happen.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/raven-dark-narrow.svg">
-  <source media="(max-width: 600px)" srcset="assets/raven-light-narrow.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/raven-dark.svg">
-  <img src="assets/raven-light.svg" width="100%" alt="Six stages: understand, ground, authorize, execute, verify and audit. An allowed request passes all six. A denied request stops at authorize, nothing runs, and the refusal is logged.">
+  <source media="(max-width: 600px)" srcset="assets/raven-narrow.svg">
+  <img src="assets/raven.svg" width="100%" alt="Six stages: understand, ground, authorize, execute, verify and audit. An allowed request passes all six. A denied request stops at authorize, nothing runs, and the refusal is logged.">
 </picture>
 
 The model can only suggest one bounded action. Rust checks it against the real state of the system, applies the policy, runs it, and looks at the result before Raven says it worked. If anything is unknown or unclear, the action stops.
