@@ -1,414 +1,82 @@
-<div align="center">
+<p>
+<a href="https://hamad.no/en/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/hero-narrow.svg">
+    <img src="assets/hero.svg" width="100%" alt="Hammad Mir. IT consultant working with Microsoft 365, security, PowerShell and local AI.">
+  </picture>
+</a>
+</p>
 
-# Hammad Mir
+I run, secure and automate Microsoft 365 and Windows environments as an IT consultant at **Sagene Data AS** in Oslo. In my own time I build local AI systems that can act on a computer without being given free rein.
 
-<img
-  src="https://readme-typing-svg.demolab.com?font=Ubuntu+Mono&weight=700&size=22&duration=2400&pause=850&color=3FB950&center=true&vCenter=true&width=760&lines=%24+whoami;%3E+Hammad+Mir+%7C+IT+Consultant;%24+current_focus;%3E+Security+%7C+Automation+%7C+Applied+AI;%24+.%2Fraven+status;%3E+LOCAL+AI+%7C+CONTROLLED+EXECUTION"
-  alt="Terminal introduction"
-  width="100%"
-/>
+**[hamad.no](https://hamad.no/en/)** · [Projects](#projects) · [What I work with](#what-i-work-with) · [Background](#background)
 
-<br>
-
-**Infrastructure · Security · Automation · Applied AI**
-
-<br>
-
-[**hamad.no**](https://hamad.no)
-
-</div>
-
-<br>
-
-## `$ whoami`
-
-```console
-soldercore@github:~$ ./profile
-
-NAME        Hammad Mir
-ROLE        IT Consultant
-FOCUS       Security · Automation · Applied AI
-EDUCATION   Applied Machine Learning · Noroff
-PROJECT     Raven Core
-SYSTEM      Windows · Linux · Microsoft Cloud
-```
-
-I work as an IT consultant at **Sagene Data AS**, primarily with Microsoft environments, endpoint management, troubleshooting, security and automation.
-
-I have completed **Applied Machine Learning at Noroff** and enjoy combining traditional infrastructure with practical AI systems.
-
-```text
-objective:
-    build systems that are reliable
-    understandable
-    observable
-    secure
-```
-
-<br>
-
-## `$ stack`
-
-```text
-INFRASTRUCTURE
-
-  Microsoft 365
-  Entra ID
-  Intune
-  Microsoft Defender
-  Windows
-  Endpoint Management
-
-
-SECURITY
-
-  Identity Security
-  Endpoint Security
-  System Hardening
-  Monitoring
-  Networking
-  VPN
-  DNS
-  Defensive Security
-
-
-AUTOMATION
-
-  PowerShell
-  Python
-  Bash
-  Git
-  System Integration
-
-
-APPLIED AI
-
-  Local LLMs
-  Ollama
-  Model Inference
-  Intent Routing
-  AI Agents
-  Machine Learning
-```
-
-<br>
-
-# `$ ./raven status`
-
-```console
-RAVEN CORE
-
-STATE       ACTIVE
-PLATFORM    WINDOWS
-INFERENCE   LOCAL
-EXECUTION   DETERMINISTIC
-POLICY      FAIL CLOSED
-APPROVALS   BOUNDED
-AUDIT       ENABLED
-MEMORY      CONTEXTUAL
-```
+## Projects
 
 ### Raven Core
 
-**A local AI system designed to interact with Windows without giving the language model unrestricted control.**
+A local AI agent for Windows. The language model works out what you mean, and Rust decides what is allowed to happen.
 
-Most AI assistants are designed to produce answers.
-
-Raven is being built to **perform real actions**.
-
-That creates a different problem.
-
-```text
-UNDERSTAND
-    │
-    ▼
-AUTHORIZE
-    │
-    ▼
-EXECUTE
-    │
-    ▼
-VERIFY
-```
-
-The model interprets what the user wants.
-
-Trusted components decide what the system is actually allowed to do.
-
-### `$ raven architecture`
-
-```mermaid
-flowchart TD
-    U["User"] --> L["Language Model"]
-    L --> I["Structured Intent"]
-    I --> P["Policy"]
-    P --> O["Orchestrator"]
-    O --> R["Runtime"]
-    R --> W["Windows"]
-    R --> A["Audit"]
-    P --> C["Approval"]
-    C --> O
-```
-
-### `$ raven capabilities`
-
-```console
-[ OK ] local model inference
-[ OK ] structured intent routing
-[ OK ] explicit policy enforcement
-[ OK ] deterministic execution
-[ OK ] approval boundaries
-[ OK ] Windows automation
-[ OK ] audit logging
-[ OK ] contextual memory
-[ OK ] multi step workflows
-```
-
-> **The model may reason about an action. Trusted components decide whether the action can happen.**
-
-<details>
-<summary><strong>Open architecture notes</strong></summary>
-
-<br>
-
-```text
-USER
- │
- ▼
-LANGUAGE MODEL
- │
- │  interpretation
- ▼
-STRUCTURED INTENT
- │
- ▼
-POLICY
- │
- │  allow
- │  deny
- │  approve
- ▼
-ORCHESTRATOR
- │
- ▼
-RUNTIME
- │
- ├──────────────► AUDIT
- │
- ▼
-WINDOWS
-```
-
-**Language Model**
-
-Interprets natural language and user intent.
-
-**Structured Intent**
-
-Transforms model output into typed operations.
-
-**Policy**
-
-Determines whether an operation may continue.
-
-**Orchestrator**
-
-Controls execution state and workflows.
-
-**Runtime**
-
-Performs approved operations.
-
-**Audit**
-
-Records system behavior and execution results.
-
-The architecture keeps language reasoning separate from trusted execution.
-
-</details>
-
-<br>
-
-## `$ ls projects`
-
-```text
-projects/
-
-  raven_core/
-  system_scanner/
-  privacy_guide/
-  bli_enig/
-  automation_lab/
-```
-
-### `raven_core/`
-
-Local personal AI system for Windows with controlled execution, policy enforcement, contextual memory and operating system automation.
-
-`Rust` `Local LLMs` `Windows` `Security` `AI Agents`
-
-<br>
-
-### `system_scanner/`
-
-Practical Windows support tooling designed to collect useful system information and reduce repetitive troubleshooting work.
-
-`PowerShell` `Windows` `IT Operations` `Automation`
-
-<br>
-
-### `privacy_guide/`
-
-Practical privacy guidance designed to help people reduce unnecessary digital exposure without requiring deep technical knowledge.
-
-`Privacy` `DNS` `VPN` `Browsers` `Security`
-
-<br>
-
-### `bli_enig/`
-
-An experiment in using software to structure disagreements, compare perspectives and make discussions clearer.
-
-`React` `TypeScript` `Product Design`
-
-<br>
-
-## `$ cat current_focus`
-
-```text
-01  MICROSOFT INFRASTRUCTURE
-
-    Microsoft 365
-    Entra ID
-    Intune
-    Endpoint Management
-    Secure Operations
-
-
-02  DEFENSIVE SECURITY
-
-    Identity
-    Endpoint Security
-    Hardening
-    Monitoring
-    Microsoft Defender
-
-
-03  APPLIED AI
-
-    Local Models
-    Agents
-    Machine Learning
-    Model Inference
-    AI System Architecture
-```
-
-<br>
-
-## `$ cat principles.conf`
-
-```ini
-reliability     = required
-security        = built_in
-complexity      = justified
-automation      = purposeful
-privacy         = preferred
-observability   = required
-```
-
-**Reliable over clever**
-
-A system should behave consistently before it becomes complicated.
-
-**Secure by design**
-
-Security belongs in the architecture from the beginning.
-
-**Automation with purpose**
-
-Automation should remove repetitive work without removing accountability.
-
-**Observable systems**
-
-Important behavior should be understandable and inspectable.
-
-**Local when possible**
-
-Privacy, ownership and control matter.
-
-<br>
-
-## `$ git activity`
-
+<p>
 <picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://github-readme-activity-graph.vercel.app/graph?username=soldercore&bg_color=0d1117&color=8b949e&line=3fb950&point=58a6ff&area=true&area_color=238636&hide_border=true&custom_title=Contribution%20activity"
-  />
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://github-readme-activity-graph.vercel.app/graph?username=soldercore&bg_color=ffffff&color=57606a&line=1a7f37&point=0969da&area=true&area_color=2da44e&hide_border=true&custom_title=Contribution%20activity"
-  />
-  <img
-    alt="GitHub contribution activity"
-    src="https://github-readme-activity-graph.vercel.app/graph?username=soldercore&theme=github-compact&hide_border=true&area=true"
-    width="100%"
-  />
+  <source media="(max-width: 600px)" srcset="assets/raven-narrow.svg">
+  <img src="assets/raven.svg" width="100%" alt="Six stages: understand, ground, authorize, execute, verify and audit. An allowed request passes all six. A denied request stops at authorize, nothing runs, and the refusal is logged.">
 </picture>
+</p>
 
-<br>
+The model can only suggest one bounded action. Rust checks it against the real state of the system, applies the policy, runs it, and looks at the result before Raven says it worked. If anything is unknown or unclear, the action stops.
 
-## `$ github status`
+In active development, with private source code. [Read how it is built](https://hamad.no/en/case-studies/raven-core)
 
-<picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=soldercore&theme=github_dark&animation=sequence&duration=3"
-  />
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=soldercore&theme=github&animation=sequence&duration=3"
-  />
-  <img
-    alt="GitHub profile activity"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=soldercore&theme=github_dark&animation=sequence&duration=3"
-    width="100%"
-  />
-</picture>
+`Rust` `Local LLMs` `Windows` `Security`
 
-<br>
+### IT Support System Scanner
 
-## `$ interests`
+Checks a Windows PC, puts the problems first, and makes a report that hides computer names, user names and addresses before you share it.
 
-```text
-Microsoft Infrastructure     Security Engineering
+<p>
+<a href="https://github.com/soldercore/IT-Support-System-Scanner">
+  <img src="https://raw.githubusercontent.com/soldercore/IT-Support-System-Scanner/main/docs/scan.gif" width="100%" alt="The scanner ticks off each part of the PC, then shows a health score and a list of problems with suggested next steps.">
+</a>
+</p>
 
-IT Automation                Local AI
+It reads the system and changes nothing. [See the code and try it](https://github.com/soldercore/IT-Support-System-Scanner)
 
-AI Agents                    Machine Learning
+`PowerShell` `Windows` `Diagnostics`
 
-Windows                      Linux
+### Whisplay / GLaDOS
 
-Networking                   Privacy
-```
+A voice assistant that runs locally on a Raspberry Pi 5. It builds on [PiSugar's open-source Whisplay projects](https://github.com/PiSugar/whisplay-ai-chatbot), which I have adapted to my own setup.
 
-<br>
+Two of my changes are merged into the original project: [speech from Piper over HTTP](https://github.com/PiSugar/whisplay-ai-chatbot/pull/86) and [streamed answers and tool history from Ollama](https://github.com/PiSugar/whisplay-ai-chatbot/pull/87). [Read about the build](https://hamad.no/en/case-studies/whisplay-glados)
 
-```console
-soldercore@github:~$ contact
+`Raspberry Pi 5` `Ollama` `Faster-Whisper` `Piper`
 
-web     https://hamad.no
-status  ready
-```
+### Bli Enig
 
-<div align="center">
+Clear written agreements between private individuals: write it, both sign, and both get a PDF. The idea and concept are mine, and another developer built the site. It is a live prototype. [Open blienig.no](https://blienig.no)
 
-### [hamad.no](https://hamad.no)
+### Privacy guide
 
-**Projects · Experience · Background**
+Six practical steps towards less tracking, written for people without a technical background. [Read the guide](https://hamad.no/en/personvernguide)
 
-<br>
+## What I work with
 
-`IT` · `SECURITY` · `AUTOMATION` · `APPLIED AI`
+| Area | Tools and topics |
+| :-- | :-- |
+| **Microsoft** | Microsoft 365, Entra ID, Intune, Defender, Windows |
+| **Security** | Identity, endpoints, hardening, monitoring, networking, DNS and VPN |
+| **Automation** | PowerShell, Python, Bash, Git |
+| **Applied AI** | Local models, Ollama, agents, intent routing, machine learning |
 
-</div>
+**How I build:** reliable before clever, security from the start, and automation that leaves a trace someone can check.
+
+## Background
+
+| When | What |
+| :-- | :-- |
+| 2023 to now | IT consultant, Sagene Data AS |
+| 2025 to 2026 | Applied Machine Learning, Noroff |
+| 2021 to 2023 | Network and IT Security, Noroff |
+
+Have a role or a technical question? [Get in touch at hamad.no](https://hamad.no/en/).
